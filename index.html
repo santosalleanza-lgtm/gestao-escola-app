@@ -22,12 +22,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 .ath{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid #e6efff}.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1456d9,#57b6ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
 textarea{min-height:190px;line-height:1.55}.check{width:auto;margin:0 8px 0 0;transform:scale(1.25)}
 @media(max-width:820px){#side{position:sticky;top:0;width:100%;padding:13px 14px 10px}.brand{font-size:22px}.tag{display:none}nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.navbtn{width:auto;white-space:nowrap;padding:9px 12px;margin:0}.demo{display:none}main{margin:0;padding:16px}.capa{height:210px}h1{font-size:26px}table{font-size:14px}}
-</style></head><body>
+</style><style id="mktpro-paleta">:root{color-scheme:dark}html,body{background:#050f29!important;color:#f2f6ff!important}body *{border-color:rgba(124,196,255,.25)!important}main,.main,.content,.page,#app{background:#050f29!important;color:#f2f6ff!important}aside,nav,.sidebar,.side,.menu{background:#0a204d!important;color:#f2f6ff!important}section,article,.card,.panel,.box,.stat,.kpi,table,thead,tbody,tr,td,th{background-color:#0a1c42!important;color:#f2f6ff!important}h1,h2,h3,h4,strong,b,label{color:#f2f6ff!important}p,small,span,li,td{color:#dbe7ff}input,select,textarea{background:#10265a!important;color:#f2f6ff!important}button,.btn{background:#2f8cff!important;color:#fff!important}a{color:#7cc4ff!important}nav a,aside a,.sidebar a,.menu a{color:#a8badd!important}nav a.active,aside a.active,.sidebar a.active,.menu a.active{background:#2f8cff!important;color:#fff!important}.muted{color:#a8badd!important}.pill{background:#10265a!important;color:#7cc4ff!important}</style></head><body>
 <aside id="side"><div class="brand">MKT<span>.Pro</span></div><div class="tag">Gestão de escola de futebol</div><nav id="nav"></nav><div class="demo">⚠️ <b>Versão de demonstração.</b><br>Todos os atletas e dados exibidos são fictícios, criados apenas para apresentação do produto.</div></aside>
 <main id="app"></main>
 <script>
 const ANO=new Date().getFullYear();
-const seed={escola:{nome:'Escolinha Craques do Futuro',lema:'Formando atletas, cidadãos e sonhos dentro e fora de campo.',cidade:'Sua cidade • Brasil',capa:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80',logo:''},
+const seed={escola:{nome:'Escola Craques do Futuro',lema:'Formando atletas, cidadãos e sonhos dentro e fora de campo.',cidade:'Sua cidade • Brasil',capa:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80',logo:''},
 atletas:[
 {id:1,nome:'Lucas Exemplo',nasc:'2015-03-14',pos:'Meio-campo',turma:'Ter e Qui • 18h',pai:'Pai Exemplo',mae:'Mãe Exemplo',tel:'(00) 90000-0001',rg:'',cpf:''},
 {id:2,nome:'Miguel Exemplo',nasc:'2015-08-02',pos:'Atacante',turma:'Ter e Qui • 18h',pai:'',mae:'Responsável Exemplo',tel:'(00) 90000-0002',rg:'',cpf:''},
@@ -42,7 +42,7 @@ atletas:[
 {id:11,nome:'Davi Exemplo',nasc:'2015-06-22',pos:'Lateral',turma:'Ter e Qui • 18h',pai:'',mae:'',tel:'',rg:'',cpf:''},
 {id:12,nome:'Noah Exemplo',nasc:'2018-07-15',pos:'Atacante',turma:'Sáb • 9h',pai:'',mae:'',tel:'',rg:'',cpf:''}],
 turmas:[{nome:'Seg e Qua • 17h',local:'Campo 1'},{nome:'Ter e Qui • 18h',local:'Campo principal'},{nome:'Sex • 18h30',local:'Society'},{nome:'Sáb • 9h',local:'Campo 2'}],
-pres:{},fin:{},pag:{},esc:{cat:'',dia:'Sábado',data:'',comp:'Competição X',adv:'Adversário Exemplo',local:'Campo da escolinha',hora:'09:00',sel:[]}};
+pres:{},fin:{},pag:{},esc:{cat:'',dia:'Sábado',data:'',comp:'Competição X',adv:'Adversário Exemplo',local:'Campo da escola',hora:'09:00',sel:[]}};
 let S;try{S=JSON.parse(localStorage.getItem('mktpro2'))||structuredClone(seed)}catch(e){S=structuredClone(seed)}
 let atual='inicio',fichaId=null,anoElenco=ANO,mes=new Date().toISOString().slice(0,7),dataPres=new Date().toISOString().slice(0,10),portalId=S.atletas[0]?.id;
 function save(){localStorage.setItem('mktpro2',JSON.stringify(S))}
@@ -61,15 +61,15 @@ function cats(ano=ANO){return [...new Set(S.atletas.map(a=>catDe(a,ano)))].sort(
 function show(v){atual=v;nav();let el=document.getElementById('app');el.innerHTML='<div class="view">'+({inicio:vInicio,atletas:vAtletas,elenco:vElenco,escalacao:vEscalacao,turmas:vTurmas,presenca:vPresenca,mensalidades:vMensal,pais:vPais}[v]())+'</div>';window.scrollTo(0,0)}
 function vInicio(){let e=S.escola,pagos=S.atletas.filter(a=>statusPag(a.id)==='pago').length;return `
 <div class="hero"><div class="capa" style="background-image:url('${esc(e.capa)}')"></div><div class="perfil">
-<div class="logo">${e.logo?`<img src="${esc(e.logo)}" alt="Logo da escolinha">`:'⚽'}</div>
+<div class="logo">${e.logo?`<img src="${esc(e.logo)}" alt="Logo da escola">`:'⚽'}</div>
 <h1>${esc(e.nome)}</h1><p class="muted" style="margin:0">${esc(e.lema)}</p>
 <div class="chips"><span class="chip">📍 ${esc(e.cidade)}</span><span class="chip">⚽ ${S.atletas.length} atletas</span><span class="chip">🏆 ${cats().join(' • ')}</span><span class="chip">🗓️ Temporada ${ANO}</span></div></div></div>
 <div class="grid"><div class="card"><div class="stat">${S.atletas.length}</div><b>Atletas ativos</b><p class="muted small">Categorias calculadas automaticamente pela data de nascimento.</p></div>
 <div class="card"><div class="stat">${S.turmas.length}</div><b>Turmas</b><p class="muted small">Horários e locais organizados em um só lugar.</p></div>
 <div class="card"><div class="stat">${pagos}/${S.atletas.length}</div><b>Mensalidades pagas</b><p class="muted small">Controle do mês atual, com bolsistas/isentos.</p></div></div>
-<div class="grid2"><div class="card"><h2>📣 Mural da escolinha</h2><p><b>Treino de sábado confirmado!</b></p><p class="muted">Chegar 30 minutos antes, com uniforme completo e garrafa de água. (Publicação fictícia de demonstração.)</p><hr style="border-color:#e6efff"><p><b>Próxima competição</b></p><p class="muted">Monte a escalação na aba Escalação e envie pronta pelo WhatsApp.</p><button class="btn" onclick="show('escalacao')">Montar escalação</button></div>
-<div class="card"><h2>🎨 Personalizar perfil</h2><p class="muted small">Edite nome, lema, capa e logo da escolinha — como um perfil de rede social.</p>
-<label>Nome da escolinha</label><input id="eNome" value="${esc(e.nome)}"><label>Lema / bio</label><input id="eLema" value="${esc(e.lema)}"><label>Cidade</label><input id="eCidade" value="${esc(e.cidade)}">
+<div class="grid2"><div class="card"><h2>📣 Mural da escola</h2><p><b>Treino de sábado confirmado!</b></p><p class="muted">Chegar 30 minutos antes, com uniforme completo e garrafa de água. (Publicação fictícia de demonstração.)</p><hr style="border-color:#e6efff"><p><b>Próxima competição</b></p><p class="muted">Monte a escalação na aba Escalação e envie pronta pelo WhatsApp.</p><button class="btn" onclick="show('escalacao')">Montar escalação</button></div>
+<div class="card"><h2>🎨 Personalizar perfil</h2><p class="muted small">Edite nome, lema, capa e logo da escola — como um perfil de rede social.</p>
+<label>Nome da escola</label><input id="eNome" value="${esc(e.nome)}"><label>Lema / bio</label><input id="eLema" value="${esc(e.lema)}"><label>Cidade</label><input id="eCidade" value="${esc(e.cidade)}">
 <label>Foto de capa (enviar imagem)</label><input type="file" accept="image/*" onchange="lerImg(this,'capa')"><label>Logo (enviar imagem)</label><input type="file" accept="image/*" onchange="lerImg(this,'logo')">
 <div class="row"><button class="btn" onclick="salvarPerfil()">Salvar perfil</button><button class="btn2" onclick="if(confirm('Restaurar dados fictícios de demonstração?')){localStorage.removeItem('mktpro2');location.reload()}">Restaurar demo</button></div></div></div>`}
 function lerImg(inp,campo){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{S.escola[campo]=r.result;save();show('inicio')};r.readAsDataURL(f)}
@@ -117,7 +117,7 @@ return `<h1>Escalação</h1><p class="muted">Monte a convocação e envie o text
 <p class="muted small">O WhatsApp abre com a mensagem preenchida; é só escolher o grupo ou contato dos pais e enviar.</p></div></div>`}
 function updEsc(){let g=id=>document.getElementById(id).value;Object.assign(S.esc,{dia:g('escDia'),data:g('escData'),hora:g('escHora'),comp:g('escComp'),adv:g('escAdv'),local:g('escLocal')});save();document.getElementById('escTxt').value=textoEsc()}
 function toggleEsc(id,on){S.esc.sel=on?[...new Set([...S.esc.sel,id])]:S.esc.sel.filter(x=>x!==id);save();show('escalacao')}
-function vTurmas(){return `<h1>Turmas</h1><p class="muted">Horários de treino da escolinha.</p><div class="grid">${S.turmas.map(t=>`<div class="card"><h2>🗓️ ${esc(t.nome)}</h2><p class="muted">📍 ${esc(t.local)}<br>⚽ ${S.atletas.filter(a=>a.turma===t.nome).length} atleta(s) nesta turma</p></div>`).join('')}</div>
+function vTurmas(){return `<h1>Turmas</h1><p class="muted">Horários de treino da escola.</p><div class="grid">${S.turmas.map(t=>`<div class="card"><h2>🗓️ ${esc(t.nome)}</h2><p class="muted">📍 ${esc(t.local)}<br>⚽ ${S.atletas.filter(a=>a.turma===t.nome).length} atleta(s) nesta turma</p></div>`).join('')}</div>
 <div class="card"><h2>➕ Nova turma</h2><form onsubmit="addTurma(event)"><div class="grid2"><div><label>Nome / horário</label><input id="tNome" required placeholder="Ex.: Qua e Sex • 18h"></div><div><label>Local</label><input id="tLocal" placeholder="Ex.: Campo principal"></div></div><button class="btn">Adicionar turma</button></form></div>`}
 function addTurma(ev){ev.preventDefault();S.turmas.push({nome:document.getElementById('tNome').value,local:document.getElementById('tLocal').value||'—'});save();show('turmas')}
 function vPresenca(){let presentes=S.atletas.filter(a=>S.pres[dataPres+'_'+a.id]).length;return `<h1>Presença</h1><p class="muted">Marque quem veio ao treino. Fica salvo neste aparelho (demonstração).</p>

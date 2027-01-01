@@ -1,4 +1,4 @@
-/* MKT.Pro — cadastro/login por escolinha.
+/* MKT.Pro — cadastro/login por escola.
    A implementacao canonica vive no repo gestao-escola-app-vercel (auth.js),
    publicado em https://gestao-escola-app.vercel.app/auth.js .
    Este arquivo carrega a mesma versao para os dois repos ficarem em sincronia. */
